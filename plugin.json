@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "naqerl.web-search",
+	"version": "0.1.0",
+	"title": "Web search",
+	"description": "Public web and code search plus URL reading for Pi Roam agents, with no API keys required."
+}

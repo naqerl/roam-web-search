@@ -1,0 +1,36 @@
+{
+	"name": "roam-web-search",
+	"version": "0.1.0",
+	"description": "Public web and code search plus URL reading for Pi Roam agents, with no API keys required.",
+	"keywords": [
+		"pi-roam-plugin",
+		"web-search"
+	],
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	},
+	"dependencies": {
+		"@mixmark-io/domino": "2.3.0",
+		"@mozilla/readability": "0.6.0",
+		"turndown": "7.2.5"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.12.0",
+		"@biomejs/biome": "2.3.5",
+		"@types/node": "22.19.19",
+		"typescript": "7.1.1-rc"
+	},
+	"scripts": {
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\""
+	}
+}
